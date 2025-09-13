@@ -21,7 +21,7 @@ body {
     justify-content: center;
     align-items: center;
     text-align: center;
-    padding: 100px;
+    padding: 100px 0px;
     perspective: 1000px;
 }
 
@@ -159,22 +159,6 @@ header h1 {
     box-shadow: 0 6px 15px rgb(234, 4, 4), inset 0 0 8px rgb(221, 55, 55);
 }
 
-.play {
-    position: fixed;
-    bottom: clamp(1rem, 2vw, 2rem);
-    left: clamp(1rem, 2vw, 2rem);
-}
-
-#icon {
-    background: rgba(255, 255, 255, 0.2);
-    color: #7fff4c;
-    padding: clamp(0.8rem, 2vw, 1.2rem);
-    border-radius: 50%;
-    cursor: pointer;
-    font-size: clamp(1.2rem, 3vw, 1.8rem);
-    transition: transform 0.4s, box-shadow 0.4s;
-}
-
 .modal {
     display: none;
     position: fixed;
@@ -285,7 +269,7 @@ header h1 {
     justify-content: center;
     align-items: center;
     text-align: center;
-    padding: 100px;
+    padding: 100px 0px;
     perspective: 1000px;
 }
 
@@ -382,11 +366,6 @@ header h1 {
     .container, .container-how-works {
         width: 95%;
         padding: clamp(1rem, 2.5vw, 2rem);
-    }
-
-    .game {
-        flex-direction: column;
-        gap: clamp(1.5rem, 3vw, 2.5rem);
     }
 
     .actions {
