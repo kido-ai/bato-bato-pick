@@ -1,0 +1,487 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2c3e50 100%);
+    color: #e0e0e0;
+    font-family: 'Press Start 2P', monospace;
+    line-height: 1.6;
+    position: relative;
+    overflow-x: hidden;
+}
+
+.home {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 100px;
+    perspective: 1000px;
+}
+
+.container {
+    width: clamp(80%, 90%, 900px);
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: clamp(1.5rem, 3vw, 3rem);
+    transform: translateZ(20px);
+    transition: transform 0.5s ease, padding 0.3s ease;
+}
+
+header h1 {
+    font-size: clamp(1.5rem, 6vw, 3.5rem);
+    color: #7fff4c;
+    text-shadow: 0 0 5px rgba(14, 15, 14, 0.917);
+    transform: translateZ(30px);
+}
+
+#round {
+    font-size: clamp(0.9rem, 2.5vw, 1.4rem);
+    color: #7fff4c;
+    margin-top: clamp(0.5rem, 1.5vw, 1rem);
+    text-shadow: 0 0 5px rgba(80, 239, 83, 0.917);
+}
+
+.score {
+    margin: clamp(1.5rem, 3vw, 2.5rem) 0;
+    font-size: clamp(0.9rem, 2.3vw, 1.3rem);
+    display: flex;
+    justify-content: center;
+    gap: clamp(1rem, 2.5vw, 2rem);
+    color: #e0e0e0;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+}
+
+.result {
+    margin: clamp(1.5rem, 3vw, 2.5rem) 0;
+    font-size: clamp(1rem, 3vw, 1.6rem);
+    font-weight: bold;
+    color: #ff4081;
+    transform: translateZ(25px);
+}
+
+.game {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: clamp(1rem, 2vw, 2rem);
+    margin: clamp(1.5rem, 3vw, 3rem) 0;
+}
+
+.game > div {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.game img {
+    width: 100%;
+    max-width: clamp(120px, 25vw, 180px);
+    height: auto;
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.7));
+    transition: transform 0.4s ease, filter 0.4s ease;
+    transform: rotateY(10deg);
+}
+
+.game .player-two img {
+    transform: scaleX(-1) rotateY(-10deg);
+}
+
+.choose {
+    margin: clamp(1.5rem, 3vw, 3rem) 0;
+}
+
+.choose h1 {
+    font-size: clamp(1.2rem, 3.5vw, 1.8rem);
+    margin-bottom: clamp(0.8rem, 2vw, 1.5rem);
+    color: #7fff4c;
+    transform: translateZ(20px);
+}
+
+.choose img {
+    width: clamp(50px, 15vw, 90px);
+    background: rgba(255, 255, 255, 0.15);
+    padding: clamp(0.8rem, 2vw, 1.2rem);
+    border-radius: 50%;
+    cursor: pointer;
+    margin: 0 clamp(0.5rem, 1.5vw, 1rem);
+    transition: transform 0.4s, box-shadow 0.4s;
+    transform: rotateY(15deg);
+}
+
+.choose img:hover {
+    transform: translateY(-10px) scale(1.2) rotateY(25deg);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5), inset 0 0 8px rgba(255, 255, 255, 0.3);
+}
+
+.actions {
+    display: flex;
+    justify-content: center;
+    gap: clamp(1rem, 2vw, 2rem);
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    flex-wrap: wrap;
+}
+
+.actions button {
+    background: rgb(67, 172, 67);
+    border: none;
+    color: white;
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(0.8rem, 2.3vw, 1.1rem);
+    padding: clamp(0.8rem, 2vw, 1.2rem) clamp(1.5rem, 3vw, 2.5rem);
+    border-radius: 12px;
+    cursor: pointer;
+    text-transform: uppercase;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5), inset 0 0 8px rgba(255, 255, 255, 0.3);
+    transform: translateZ(15px);
+    transition: transform 0.3s, box-shadow 0.3s;
+    min-width: clamp(120px, 30vw, 160px);
+}
+
+.actions button:hover {
+    transform: translateY(-5px) translateZ(25px);
+    box-shadow: 0 6px 15px rgba(50, 213, 47, 0.6), inset 0 0 12px rgba(34, 252, 10, 0.585);
+}
+
+#reset-btn {
+    background: #f44336;
+}
+
+#reset-btn:hover {
+    box-shadow: 0 6px 15px rgb(234, 4, 4), inset 0 0 8px rgb(221, 55, 55);
+}
+
+.play {
+    position: fixed;
+    bottom: clamp(1rem, 2vw, 2rem);
+    left: clamp(1rem, 2vw, 2rem);
+}
+
+#icon {
+    background: rgba(255, 255, 255, 0.2);
+    color: #7fff4c;
+    padding: clamp(0.8rem, 2vw, 1.2rem);
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    transition: transform 0.4s, box-shadow 0.4s;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    padding: clamp(2rem, 4vw, 3.5rem);
+    border-radius: 25px;
+    text-align: center;
+    color: #e0e0e0;
+    width: clamp(80%, 90%, 600px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+    transform: translateZ(30px);
+}
+
+.modal-content h2 {
+    font-size: clamp(1.2rem, 4vw, 2rem);
+    margin-bottom: clamp(1rem, 2.5vw, 2rem);
+    color: #7fff4c;
+    text-shadow: 0 0 5px rgba(14, 15, 14, 0.917);
+}
+
+.modal-content input {
+    width: 100%;
+    padding: clamp(0.8rem, 2vw, 1.2rem);
+    margin-bottom: clamp(0.8rem, 2vw, 1.5rem);
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+    font-family: 'Press Start 2P', monospace;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.2);
+}
+
+.room-options {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(0.8rem, 2vw, 1.5rem);
+    margin-top: clamp(1rem, 2.5vw, 2rem);
+}
+
+.room-options button {
+    font-family: 'Press Start 2P', monospace;
+    flex: 1;
+    min-width: clamp(140px, 40vw, 180px);
+    padding: clamp(0.8rem, 2vw, 1.2rem);
+    transform: translateZ(15px);
+    border-radius: 10px;
+}
+
+#room-link-container {
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    padding-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+#roomLinkInput {
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+#copyLinkBtn {
+    color: #3ba550;
+    background-color: transparent;
+    margin-top: clamp(0.5rem, 1.5vw, 1rem);
+    background-color: transparent;
+    border: none;
+}
+
+.close-btn {
+    color: #f44336;
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    background-color: transparent;
+    border: none;
+    
+}
+
+@keyframes shake {
+    0% { transform: rotateY(0deg); }
+    25% { transform: rotateY(-10deg); }
+    50% { transform: rotateY(10deg); }
+    75% { transform: rotateY(-10deg); }
+    100% { transform: rotateY(0deg); }
+}
+
+.shake {
+    animation: shake 0.4s ease-in-out infinite;
+}
+
+.how-works {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2c3e50 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 100px;
+    perspective: 1000px;
+}
+
+.container-how-works {
+    width: clamp(80%, 90%, 900px);
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    padding: clamp(1.5rem, 3vw, 3.5rem);
+    transform: translateZ(20px);
+}
+
+.container-how-works h1 {
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    color: #7fff4c;
+    text-shadow: 0 0 5px rgba(14, 15, 14, 0.917);
+    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+    transform: translateZ(30px);
+}
+
+.container-how-works h2 {
+    font-size: clamp(1.4rem, 4vw, 2.2rem);
+    color: #7fff4c;
+    margin: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(0.8rem, 2vw, 1.5rem);
+    transform: translateZ(25px);
+}
+
+.container-how-works h3 {
+    font-size: clamp(1.2rem, 3.5vw, 1.8rem);
+    color: #e0e0e0;
+    margin: clamp(0.8rem, 2vw, 1.5rem) 0 clamp(0.5rem, 1.5vw, 1.2rem);
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+}
+
+.container-how-works p {
+    font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+    color: #d0d0d0;
+    margin-bottom: clamp(0.8rem, 2vw, 1.5rem);
+    line-height: 1.8;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    border-radius: 15px;
+    padding: clamp(1rem, 2.5vw, 2rem);
+    margin: clamp(0.8rem, 2vw, 1.5rem) 0;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5), inset 0 0 8px rgba(255, 255, 255, 0.2);
+    transform: translateZ(15px);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.card p {
+    text-align: justify;
+}
+
+.card:hover {
+    transform: translateZ(25px) translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), inset 0 0 12px rgba(255, 255, 255, 0.3);
+}
+
+.container-how-works ul {
+    list-style: none;
+    text-align: left;
+    margin: clamp(0.8rem, 2vw, 1.5rem) 0;
+    padding-left: clamp(0.8rem, 2vw, 1.5rem);
+}
+
+.container-how-works li {
+    font-size: clamp(0.85rem, 2.3vw, 1.1rem);
+    color: #d0d0d0;
+    margin-bottom: clamp(0.5rem, 1.5vw, 1.2rem);
+    position: relative;
+    padding-left: clamp(1.2rem, 3vw, 2rem);
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.container-how-works li:hover {
+    transform: translateX(10px);
+    color: #7fff4c;
+    text-shadow: 0 0 8px #3ba550;
+}
+
+.container-how-works li::before {
+    content: "•";
+    color: #ff4081;
+    position: absolute;
+    left: 0;
+    font-size: clamp(1.2rem, 3vw, 1.6rem);
+    transform: translateZ(20px);
+}
+
+@media (max-width: 768px) {
+    .container, .container-how-works {
+        width: 95%;
+        padding: clamp(1rem, 2.5vw, 2rem);
+    }
+
+    .game {
+        flex-direction: column;
+        gap: clamp(1.5rem, 3vw, 2.5rem);
+    }
+
+    .actions {
+        flex-direction: column;
+        gap: clamp(0.8rem, 2vw, 1.2rem);
+    }
+
+    .room-options {
+        flex-direction: column;
+    }
+
+    .modal-content {
+        width: 95%;
+        padding: clamp(1.5rem, 3vw, 2.5rem);
+    }
+
+    .card {
+        padding: clamp(0.8rem, 2vw, 1.5rem);
+    }
+
+    .container-how-works h1 {
+        font-size: clamp(1.6rem, 4.5vw, 2.5rem);
+    }
+
+    .container-how-works h2 {
+        font-size: clamp(1.2rem, 3.5vw, 1.8rem);
+    }
+
+    .container-how-works h3 {
+        font-size: clamp(1rem, 3vw, 1.6rem);
+    }
+
+    .container-how-works p, .container-how-works li {
+        font-size: clamp(0.8rem, 2.2vw, 1rem);
+    }
+}
+
+@media (max-width: 480px) {
+    .container, .container-how-works {
+        width: 100%;
+        padding: clamp(0.8rem, 2vw, 1.5rem);
+        border-radius: 15px;
+    }
+
+    header h1 {
+        font-size: clamp(1.2rem, 5vw, 2.5rem);
+    }
+
+    .game img {
+        max-width: clamp(100px, 20vw, 140px);
+    }
+
+    .choose img {
+        width: clamp(40px, 12vw, 70px);
+        padding: clamp(0.5rem, 1.5vw, 0.8rem);
+    }
+
+    .actions button {
+        padding: clamp(0.6rem, 1.5vw, 1rem) clamp(1rem, 2.5vw, 2rem);
+        min-width: clamp(100px, 25vw, 140px);
+    }
+
+    .modal-content {
+        padding: clamp(1rem, 2.5vw, 2rem);
+    }
+
+    .modal-content h2 {
+        font-size: clamp(1rem, 3.5vw, 1.6rem);
+    }
+
+    .modal-content input {
+        font-size: clamp(0.8rem, 2vw, 1rem);
+    }
+
+    .container-how-works h1 {
+        font-size: clamp(1.4rem, 4vw, 2.2rem);
+    }
+
+    .container-how-works h2 {
+        font-size: clamp(1.1rem, 3vw, 1.6rem);
+    }
+
+    .container-how-works h3 {
+        font-size: clamp(0.9rem, 2.5vw, 1.4rem);
+    }
+
+    .container-how-works p, .container-how-works li {
+        font-size: clamp(0.75rem, 2vw, 0.9rem);
+    }
+
+    .container-how-works li {
+        padding-left: clamp(1rem, 2.5vw, 1.5rem);
+    }
+
+    .container-how-works li::before {
+        font-size: clamp(1rem, 2.5vw, 1.4rem);
+    }
+}

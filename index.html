@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bato Bato Pick!</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <section class="home">
+        <div class="container">
+            <header>
+                <h1>BATO BATO PICK!</h1>
+                <p id="round">Round 1</p>
+            </header>
+
+            <div class="score">
+                <span id="player-name">You:</span> <span id="player-score"></span> | 
+                <span id="opponent-name">Opponent:</span> <span id="opponent-score">0</span>
+            </div>
+
+            <div class="result" id="result">Pick your weapon to start!</div>
+
+            <div class="game">
+                <div class="player-one">
+                    <img id="player-choice" src="asset/rock.png" alt="Your Choice">
+                </div>
+                <div class="player-two">
+                    <img id="opponent-choice" src="asset/rock.png" alt="Opponent's Choice">
+                </div>
+            </div>
+
+            <div class="choose">
+                <h1>Choose your Weapon</h1>
+                <img src="asset/rock.png" alt="Rock" data-choice="rock">
+                <img src="asset/paper.png" alt="Paper" data-choice="paper">
+                <img src="asset/scissors.png" alt="Scissors" data-choice="scissors">
+            </div>
+
+            <div class="actions">
+                <button id="friend-btn">Play with Friend</button>
+                <button id="bot-btn">Play with Bot</button>
+                <button id="reset-btn">Reset</button>
+            </div>
+        </div>
+
+        <div class="modal" id="friend-modal">
+            <div class="modal-content">
+                <h2>Play with a Friend</h2>
+                <input type="text" id="playerName" placeholder="Enter your name">
+                <input type="text" id="roomIdInput" placeholder="Enter room ID (for joining)">
+                <div class="room-options">
+                    <button id="createRoomBtn">Create Room</button>
+                    <button id="joinRoomBtn">Join Room</button>
+                </div>
+                <div id="room-link-container" style="display: none;">
+                    <p>Share this link with your friend:</p>
+                    <input type="text" id="roomLinkInput" readonly>
+                    <button id="copyLinkBtn"><img src="asset/copy.png" alt="copy"></button>
+                </div>
+                <button class="close-btn"><img src="asset/close.png" alt="close"></button>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-works">
+        <div class="container-how-works">
+            <h1>Game Description</h1>
+            <div class="card">
+                <p>"Bato Bato Pick!!" is a classic Rock, Paper, Scissors game with a modern twist. Challenge yourself against a smart bot or compete with friends in real-time multiplayer. With a clean, retro-inspired design and a simple interface, this game is perfect for quick, fun duels on any device.</p>
+            </div>
+
+            <h2>How It Works</h2>
+
+            <div class="card">
+                <h3>Single-Player Mode</h3>
+                <p>In single-player mode, you play against our custom-built bot. The bot is designed to provide a challenging opponent by using a randomized strategy.</p>
+                <ul>
+                    <li>Choose your weapon—rock, paper, or scissors.</li>
+                    <li>Compete against the bot and see if you can outwit it.</li>
+                    <li>The game tracks your score and round count to help you beat your high score.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Multiplayer Mode: Play with Friends</h3>
+                <p>The multiplayer feature lets you challenge friends anywhere in the world. Here's how it works:</p>
+                <ul>
+                    <li><strong>Create a Game:</strong> Click "Play with Friend" and enter your name to generate a unique, shareable link for your private game room.</li>
+                    <li><strong>Share the Link:</strong> Copy the link and send it to your friend.</li>
+                    <li><strong>Join the Game:</strong> Your friend clicks the link, enters their name, and joins your room.</li>
+                    <li><strong>Real-Time Battle:</strong> Once both players are in, the game begins! Choices are sent to the server in real-time for a fast-paced, fair match.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="client.js"></script>
+</body>
+</html>
